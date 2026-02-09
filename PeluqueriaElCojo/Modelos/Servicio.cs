@@ -83,4 +83,13 @@ namespace PeluqueriaElCojo.Modelos
     {
         public CorteCejas() : base("Corte de Cejas", 75, 10) { }
     }
+    public class ComboCompleto : Servicio
+    {
+        public ComboCompleto() : base("Combo Completo", 500, 60) { }
+        public override decimal CalcularPrecio() { return 500; }
+        public override string GenerarLineaRecibo()
+        {
+            return string.Format("{0,-20} RD${1:N0}", "* COMBO *", 500);
+        }
+    }
 }
